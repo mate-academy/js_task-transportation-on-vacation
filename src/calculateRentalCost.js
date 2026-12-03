@@ -4,24 +4,26 @@
  * @return {number}
  */
 function calculateRentalCost(days) {
-  let totalPrice;
   const pricePerDay = 40;
+  const minDiscount = 20;
+  const maxDiscount = 50;
+  const shortTermStaying = 3;
+  const longTermStaying = 7;
+  let discount;
 
-  if (days < 3) {
-    totalPrice = pricePerDay * days;
+  if (days < shortTermStaying) {
+    discount = 0;
   }
 
-  if (days >= 3 && days < 7) {
-    const sale = 20;
-
-    totalPrice = pricePerDay * days - sale;
+  if (days >= shortTermStaying && days < longTermStaying) {
+    discount = minDiscount;
   }
 
-  if (days >= 7) {
-    const sale = 50;
-
-    totalPrice = pricePerDay * days - sale;
+  if (days >= longTermStaying) {
+    discount = maxDiscount;
   }
+
+  const totalPrice = pricePerDay * days - discount;
 
   return totalPrice;
 }
