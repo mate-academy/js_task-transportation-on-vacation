@@ -4,21 +4,21 @@
  * @return {number}
  */
 function calculateRentalCost(days) {
-  const SUM_COUNT_DAYS = days * 40;
+  const PRICE_PER_DAY = 40;
   const LONG_TERM = 7;
   const SHORT_TERM = 3;
   const FIFTY_DOLLARS = 50;
   const TWENTY_DOLLARS = 20;
 
-  let result = SUM_COUNT_DAYS;
-
   if (days >= LONG_TERM) {
-    result = result - FIFTY_DOLLARS;
-  } else if (days >= SHORT_TERM) {
-    result = result - TWENTY_DOLLARS;
+    return days * PRICE_PER_DAY - FIFTY_DOLLARS;
   }
 
-  return result;
+  if (days >= SHORT_TERM) {
+    return days * PRICE_PER_DAY - TWENTY_DOLLARS;
+  }
+
+  return days * PRICE_PER_DAY;
 }
 
 module.exports = calculateRentalCost;
