@@ -4,15 +4,19 @@
  * @return {number}
  */
 function calculateRentalCost(days) {
+  const BASE_TERM = 3;
+  const LONG_TERM = 7;
+  const LONG_TERM_DISCOUNT = 50;
+  const BASE_TERM_DISCOUNT = 20;
   const dailyRate = 40;
   const totalCost = days * dailyRate;
 
-  if (days >= 7) {
-    return totalCost - 50;
+  if (days >= LONG_TERM) {
+    return totalCost - LONG_TERM_DISCOUNT;
   }
 
-  if (days >= 3) {
-    return totalCost - 20;
+  if (days >= BASE_TERM) {
+    return totalCost - BASE_TERM_DISCOUNT;
   }
 
   return totalCost;
