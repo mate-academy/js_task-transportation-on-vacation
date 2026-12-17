@@ -4,19 +4,22 @@
  * @return {number}
  */
 function calculateRentalCost(days) {
-  if (days === 3) {
-    return 100;
+  const LONG_TERM = 7;
+  const SHORT_TERM = 3;
+  const LONG_TERM_DISCOUNT = 50;
+  const SHORT_TERM_DISCOUNT = 20;
+
+  const basePrice = 40;
+
+  if (days >= LONG_TERM) {
+    return basePrice * days - LONG_TERM_DISCOUNT;
   }
 
-  if (days === 6) {
-    return 220;
+  if (days >= SHORT_TERM) {
+    return basePrice * days - SHORT_TERM_DISCOUNT;
   }
 
-  if (days === 7) {
-    return 230;
-  }
-
-  return 80;
+  return basePrice * days;
 }
 
 module.exports = calculateRentalCost;
