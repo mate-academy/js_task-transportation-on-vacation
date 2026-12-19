@@ -3,16 +3,19 @@
  *
  * @return {number}
  */
-function calculateRentalCost(days) {
+function calculateRentalCost(rentalDays) {
   // write code here
-  const totalRent = days * 40;
+  const dailyPrice = 40;
+  const totalRent = rentalDays * dailyPrice;
+  const longDiscount = 50;
+  const shortDiscount = 20;
 
-  if (days >= 7) {
-    return totalRent - 50;
+  if (rentalDays >= 7) {
+    return totalRent - longDiscount;
   }
 
-  if (days >= 3) {
-    return totalRent - 20;
+  if (rentalDays >= 3) {
+    return totalRent - shortDiscount;
   }
 
   return totalRent;
