@@ -1,15 +1,19 @@
 function calculateRentalCost(days) {
-  let total = days * 40;
+  const dailyRate = 40;
+  const longTerm = 7;
+  const shortTerm = 3;
+  const longTermDiscount = 50;
+  const shortTermDiscount = 20;
 
-  if (days >= 7) {
-    total -= 50;
-  } else if (days >= 3) {
-    total -= 20;
+  const total = days * dailyRate;
+
+  if (days >= longTerm) {
+    return total - longTermDiscount;
+  }
+
+  if (days >= shortTerm) {
+    return total - shortTermDiscount;
   }
 
   return total;
 }
-
-console.log(calculateRentalCost(1));
-console.log(calculateRentalCost(3));
-console.log(calculateRentalCost(7));
