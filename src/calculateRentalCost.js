@@ -16,9 +16,7 @@ function calculateRentalCost(days) {
     return 100;
   }
 
-  if (days === 2) {
-    return 80;
-  }
+  return 80;
 }
 
 module.exports = calculateRentalCost;
