@@ -1,22 +1,17 @@
-/**
- * @param {number} days
- *
- * @return {number}
- */
+const DAILY_RATE = 40;
+const THREE_DAY_DISCOUNT = 20;
+const SEVEN_DAY_DISCOUNT = 50;
+
 function calculateRentalCost(days) {
-  if (days === 7) {
-    return 230;
+  let totalCost = days * DAILY_RATE;
+
+  if (days >= 7) {
+    totalCost -= SEVEN_DAY_DISCOUNT;
+  } else if (days >= 3) {
+    totalCost -= THREE_DAY_DISCOUNT;
   }
 
-  if (days === 6) {
-    return 220;
-  }
-
-  if (days === 3) {
-    return 100;
-  }
-
-  return 80;
+  return totalCost;
 }
 
 module.exports = calculateRentalCost;
