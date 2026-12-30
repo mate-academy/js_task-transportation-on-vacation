@@ -3,15 +3,23 @@
  *
  * @return {number}
  */
-function calculateRentalCost(days) {
-  const totalCost = days * 40;
+const DAILY_RATE = 40;
 
-  if (days >= 7) {
-    return totalCost - 50;
+const MIN_DAYS_FOR_LARGE_DISCOUNT = 7;
+const MIN_DAYS_FOR_SMALL_DISCOUNT = 3;
+
+const LARGE_DISCOUNT = 50;
+const SMALL_DISCOUNT = 20;
+
+function calculateRentalCost(days) {
+  const totalCost = days * DAILY_RATE;
+
+  if (days >= MIN_DAYS_FOR_LARGE_DISCOUNT) {
+    return totalCost - LARGE_DISCOUNT;
   }
 
-  if (days >= 3) {
-    return totalCost - 20;
+  if (days >= MIN_DAYS_FOR_SMALL_DISCOUNT) {
+    return totalCost - SMALL_DISCOUNT;
   }
 
   return totalCost;
