@@ -8,14 +8,18 @@ function calculateRentalCost(days) {
   const totalCost = days * dailyRate;
   const shortThresh = 3;
   const longThresh = 7;
+  const shortDisc = 20;
+  const longDisc = 50;
 
   if (days >= longThresh) {
-    return totalCost - 50;
-  } else if (days >= shortThresh) {
-    return totalCost - 20;
-  } else {
-    return totalCost;
+    return totalCost - longDisc;
   }
+
+  if (days >= shortThresh) {
+    return totalCost - shortDisc;
+  }
+
+  return totalCost;
 }
 
 module.exports = calculateRentalCost;
