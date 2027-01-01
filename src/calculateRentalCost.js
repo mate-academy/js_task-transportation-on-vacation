@@ -4,15 +4,18 @@
  * @return {number}
  */
 function calculateRentalCost(days) {
-  let tot = days * 40;
+  const dailyRate = 40;
+  const totalCost = days * dailyRate;
+  const shortThresh = 3;
+  const longThresh = 7;
 
-  if (days >= 7) {
-    tot -= 50;
-  } else if (days >= 3) {
-    tot -= 20;
+  if (days >= longThresh) {
+    return totalCost - 50;
+  } else if (days >= shortThresh) {
+    return totalCost - 20;
+  } else {
+    return totalCost;
   }
-
-  return tot;
 }
 
 module.exports = calculateRentalCost;
